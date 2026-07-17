@@ -1,0 +1,15 @@
+Sample	Treatment
+High-D28-Mem	Acute TCR
+Low-D28-Mem	Acute TCR
+Low-D28-NT-r1	Chronic TCR
+Low-D28-NT-r2	Chronic TCR
+Low-D28-RAC-r1	ChTCR+TGFB1+TGFBR1i+BMPa+VitC
+Low-D28-RAC-r2	ChTCR+TGFB1+TGFBR1i+BMPa+VitC
+Low-D28-RA-r1	ChTCR+TGFB1+TGFBR1i+BMPa
+Low-D28-RA-r2	ChTCR+TGFB1+TGFBR1i+BMPa
+Low-D28-R-r2	ChTCR+TGFB1+TGFBR1i
+Low-D28-TV-r1	ChTCR+TGFB1
+Low-D28-TV-r2	ChTCR+TGFB1
+Navie-CB4	No treatment
+resubLow-D28-R1	ChTCR+TGFB1+TGFBR1i
+resub-Navie-CB7	No treatment
