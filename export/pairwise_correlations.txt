@@ -1,0 +1,133 @@
+dataset1	dataset2	rho
+Autochthonous liver	B16 melanoma	0.82490440976813
+Autochthonous liver	Human bladder cancer	0.641264523096104
+Autochthonous liver	Human brain metastases	0.770653320566157
+Autochthonous liver	Human HNSCC	0.73863330402519
+Autochthonous liver	Human in vitro	0.530398221394997
+Autochthonous liver	Human kidney cancer	0.632646028389785
+Autochthonous liver	LCMV	0.858560921431127
+Autochthonous liver	MC38 colon	0.810276058256352
+Autochthonous liver	Mouse in vitro	0.669123714449942
+Autochthonous liver	TRAMPC1 prostate	0.848067037254954
+Autochthonous liver	Yousif (P14 Dysf D19)	0.788258102835616
+B16 melanoma	Autochthonous liver	0.82490440976813
+B16 melanoma	Human bladder cancer	0.600314240587685
+B16 melanoma	Human brain metastases	0.687287999518495
+B16 melanoma	Human HNSCC	0.652119580673186
+B16 melanoma	Human in vitro	0.501592359068496
+B16 melanoma	Human kidney cancer	0.535512637401558
+B16 melanoma	LCMV	0.811519273393726
+B16 melanoma	MC38 colon	0.827773732116236
+B16 melanoma	Mouse in vitro	0.782627791378668
+B16 melanoma	TRAMPC1 prostate	0.836953627378993
+B16 melanoma	Yousif (P14 Dysf D19)	0.774946083017878
+Human bladder cancer	Autochthonous liver	0.641264523096104
+Human bladder cancer	B16 melanoma	0.600314240587685
+Human bladder cancer	Human brain metastases	0.827893952240695
+Human bladder cancer	Human HNSCC	0.817524139435815
+Human bladder cancer	Human in vitro	0.661596364372229
+Human bladder cancer	Human kidney cancer	0.833402572459595
+Human bladder cancer	LCMV	0.692343604427315
+Human bladder cancer	MC38 colon	0.603473106207721
+Human bladder cancer	Mouse in vitro	0.442069923766436
+Human bladder cancer	TRAMPC1 prostate	0.686478127707962
+Human bladder cancer	Yousif (P14 Dysf D19)	0.642858732305252
+Human brain metastases	Autochthonous liver	0.770653320566157
+Human brain metastases	B16 melanoma	0.687287999518495
+Human brain metastases	Human bladder cancer	0.827893952240695
+Human brain metastases	Human HNSCC	0.950260868634858
+Human brain metastases	Human in vitro	0.65572829144767
+Human brain metastases	Human kidney cancer	0.829943319368788
+Human brain metastases	LCMV	0.714139350708762
+Human brain metastases	MC38 colon	0.769228427511885
+Human brain metastases	Mouse in vitro	0.490308841551208
+Human brain metastases	TRAMPC1 prostate	0.753129024872606
+Human brain metastases	Yousif (P14 Dysf D19)	0.724991946395415
+Human HNSCC	Autochthonous liver	0.73863330402519
+Human HNSCC	B16 melanoma	0.652119580673186
+Human HNSCC	Human bladder cancer	0.817524139435815
+Human HNSCC	Human brain metastases	0.950260868634858
+Human HNSCC	Human in vitro	0.688822196092221
+Human HNSCC	Human kidney cancer	0.854760540696934
+Human HNSCC	LCMV	0.769959496338881
+Human HNSCC	MC38 colon	0.733361699328807
+Human HNSCC	Mouse in vitro	0.414729805949335
+Human HNSCC	TRAMPC1 prostate	0.746775916482922
+Human HNSCC	Yousif (P14 Dysf D19)	0.736102640588592
+Human in vitro	Autochthonous liver	0.530398221394997
+Human in vitro	B16 melanoma	0.501592359068496
+Human in vitro	Human bladder cancer	0.661596364372229
+Human in vitro	Human brain metastases	0.65572829144767
+Human in vitro	Human HNSCC	0.688822196092221
+Human in vitro	Human kidney cancer	0.622318574399384
+Human in vitro	LCMV	0.633320614489748
+Human in vitro	MC38 colon	0.5258278276442
+Human in vitro	Mouse in vitro	0.324884949077367
+Human in vitro	TRAMPC1 prostate	0.597083144373575
+Human in vitro	Yousif (P14 Dysf D19)	0.706227819312041
+Human kidney cancer	Autochthonous liver	0.632646028389785
+Human kidney cancer	B16 melanoma	0.535512637401558
+Human kidney cancer	Human bladder cancer	0.833402572459595
+Human kidney cancer	Human brain metastases	0.829943319368788
+Human kidney cancer	Human HNSCC	0.854760540696934
+Human kidney cancer	Human in vitro	0.622318574399384
+Human kidney cancer	LCMV	0.730429936869171
+Human kidney cancer	MC38 colon	0.529892355805001
+Human kidney cancer	Mouse in vitro	0.26315368666481
+Human kidney cancer	TRAMPC1 prostate	0.652426253801739
+Human kidney cancer	Yousif (P14 Dysf D19)	0.683809534656179
+LCMV	Autochthonous liver	0.858560921431127
+LCMV	B16 melanoma	0.811519273393726
+LCMV	Human bladder cancer	0.692343604427315
+LCMV	Human brain metastases	0.714139350708762
+LCMV	Human HNSCC	0.769959496338881
+LCMV	Human in vitro	0.633320614489748
+LCMV	Human kidney cancer	0.730429936869171
+LCMV	MC38 colon	0.771435636960803
+LCMV	Mouse in vitro	0.586857328245907
+LCMV	TRAMPC1 prostate	0.914529057980164
+LCMV	Yousif (P14 Dysf D19)	0.880057815036834
+MC38 colon	Autochthonous liver	0.810276058256352
+MC38 colon	B16 melanoma	0.827773732116236
+MC38 colon	Human bladder cancer	0.603473106207721
+MC38 colon	Human brain metastases	0.769228427511885
+MC38 colon	Human HNSCC	0.733361699328807
+MC38 colon	Human in vitro	0.5258278276442
+MC38 colon	Human kidney cancer	0.529892355805001
+MC38 colon	LCMV	0.771435636960803
+MC38 colon	Mouse in vitro	0.694421269717651
+MC38 colon	TRAMPC1 prostate	0.851900127960957
+MC38 colon	Yousif (P14 Dysf D19)	0.779539306391768
+Mouse in vitro	Autochthonous liver	0.669123714449942
+Mouse in vitro	B16 melanoma	0.782627791378668
+Mouse in vitro	Human bladder cancer	0.442069923766436
+Mouse in vitro	Human brain metastases	0.490308841551208
+Mouse in vitro	Human HNSCC	0.414729805949335
+Mouse in vitro	Human in vitro	0.324884949077367
+Mouse in vitro	Human kidney cancer	0.26315368666481
+Mouse in vitro	LCMV	0.586857328245907
+Mouse in vitro	MC38 colon	0.694421269717651
+Mouse in vitro	TRAMPC1 prostate	0.70460630293906
+Mouse in vitro	Yousif (P14 Dysf D19)	0.528657382851483
+TRAMPC1 prostate	Autochthonous liver	0.848067037254954
+TRAMPC1 prostate	B16 melanoma	0.836953627378993
+TRAMPC1 prostate	Human bladder cancer	0.686478127707962
+TRAMPC1 prostate	Human brain metastases	0.753129024872606
+TRAMPC1 prostate	Human HNSCC	0.746775916482922
+TRAMPC1 prostate	Human in vitro	0.597083144373575
+TRAMPC1 prostate	Human kidney cancer	0.652426253801739
+TRAMPC1 prostate	LCMV	0.914529057980164
+TRAMPC1 prostate	MC38 colon	0.851900127960957
+TRAMPC1 prostate	Mouse in vitro	0.70460630293906
+TRAMPC1 prostate	Yousif (P14 Dysf D19)	0.840054728527528
+Yousif (P14 Dysf D19)	Autochthonous liver	0.788258102835616
+Yousif (P14 Dysf D19)	B16 melanoma	0.774946083017878
+Yousif (P14 Dysf D19)	Human bladder cancer	0.642858732305252
+Yousif (P14 Dysf D19)	Human brain metastases	0.724991946395415
+Yousif (P14 Dysf D19)	Human HNSCC	0.736102640588592
+Yousif (P14 Dysf D19)	Human in vitro	0.706227819312041
+Yousif (P14 Dysf D19)	Human kidney cancer	0.683809534656179
+Yousif (P14 Dysf D19)	LCMV	0.880057815036834
+Yousif (P14 Dysf D19)	MC38 colon	0.779539306391768
+Yousif (P14 Dysf D19)	Mouse in vitro	0.528657382851483
+Yousif (P14 Dysf D19)	TRAMPC1 prostate	0.840054728527528

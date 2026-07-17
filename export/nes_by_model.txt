@@ -1,0 +1,29 @@
+pathway	model	model_type	NES	padj
+E2F targets	Mouse in vitro	Mouse in vitro	-2.76697455264269	2.74021595201986e-20
+E2F targets	Human in vitro	Human in vitro	-1.04259840885584	0.511781417112299
+E2F targets	B16 melanoma	Mouse in vivo	-2.6432506606304	2.72041142861986e-19
+E2F targets	MC38 colon	Mouse in vivo	-2.12672251396267	7.79328162864535e-09
+E2F targets	TRAMPC1 prostate	Mouse in vivo	-1.79216753762242	0.000253919817727819
+E2F targets	Autochthonous liver	Mouse in vivo	-1.70374922185914	0.000814556360453365
+E2F targets	LCMV	Mouse in vivo	1.10528913423784	0.368903436988543
+Hypoxia	Mouse in vitro	Mouse in vitro	1.77490070262364	0.000339808223890278
+Hypoxia	Human in vitro	Human in vitro	-0.94611816262066	0.699502840909091
+Hypoxia	B16 melanoma	Mouse in vivo	1.07089257339939	0.459047109207709
+Hypoxia	MC38 colon	Mouse in vivo	-0.988367210131994	0.547882136279926
+Hypoxia	TRAMPC1 prostate	Mouse in vivo	0.920200708268676	0.775100401606426
+Hypoxia	Autochthonous liver	Mouse in vivo	1.33519350772853	0.0779689903561947
+Hypoxia	LCMV	Mouse in vivo	1.84777593290806	0.000124003447138749
+IFNα response	Mouse in vitro	Mouse in vitro	2.43055365600704	2.52259050447167e-09
+IFNα response	Human in vitro	Human in vitro	2.24694657040661	3.88599648526218e-07
+IFNα response	B16 melanoma	Mouse in vivo	1.94092843451303	0.00012679343547935
+IFNα response	MC38 colon	Mouse in vivo	1.58849389519892	0.0117951071082347
+IFNα response	TRAMPC1 prostate	Mouse in vivo	-1.2596879681818	0.246966585775621
+IFNα response	Autochthonous liver	Mouse in vivo	1.40589136170718	0.0559760031634876
+IFNα response	LCMV	Mouse in vivo	1.21907275059779	0.270246734397678
+IFNγ response	Mouse in vitro	Mouse in vitro	2.52171370309358	2.02236145142099e-14
+IFNγ response	Human in vitro	Human in vitro	2.36943178905739	1.28777664187956e-11
+IFNγ response	B16 melanoma	Mouse in vivo	1.77388566897635	0.000138464152968017
+IFNγ response	MC38 colon	Mouse in vivo	1.75524761680959	0.000272285805813856
+IFNγ response	TRAMPC1 prostate	Mouse in vivo	1.13550332241014	0.298802177858439
+IFNγ response	Autochthonous liver	Mouse in vivo	1.59950144021338	0.00308908825498032
+IFNγ response	LCMV	Mouse in vivo	1.75122254776653	0.000466172305107519

@@ -1,0 +1,33 @@
+model	direction	count	collection
+Mouse in vitro	Enriched in model	12	Hallmark genesets
+Mouse in vitro	Enriched in human	12	Hallmark genesets
+Human in vitro	Enriched in model	6	Hallmark genesets
+Human in vitro	Enriched in human	7	Hallmark genesets
+Mouse in vitro (+TGFβ)	Enriched in model	4	Hallmark genesets
+Mouse in vitro (+TGFβ)	Enriched in human	7	Hallmark genesets
+B16 melanoma	Enriched in model	8	Hallmark genesets
+B16 melanoma	Enriched in human	8	Hallmark genesets
+MC38 colon	Enriched in model	10	Hallmark genesets
+MC38 colon	Enriched in human	6	Hallmark genesets
+TRAMPC1 prostate	Enriched in model	8	Hallmark genesets
+TRAMPC1 prostate	Enriched in human	1	Hallmark genesets
+Autochthonous liver	Enriched in model	8	Hallmark genesets
+Autochthonous liver	Enriched in human	8	Hallmark genesets
+LCMV	Enriched in model	1	Hallmark genesets
+LCMV	Enriched in human	10	Hallmark genesets
+Mouse in vitro	Enriched in model	198	GO/BP genesets
+Mouse in vitro	Enriched in human	488	GO/BP genesets
+Human in vitro	Enriched in model	223	GO/BP genesets
+Human in vitro	Enriched in human	62	GO/BP genesets
+Mouse in vitro (+TGFβ)	Enriched in model	9	GO/BP genesets
+Mouse in vitro (+TGFβ)	Enriched in human	38	GO/BP genesets
+B16 melanoma	Enriched in model	125	GO/BP genesets
+B16 melanoma	Enriched in human	139	GO/BP genesets
+MC38 colon	Enriched in model	34	GO/BP genesets
+MC38 colon	Enriched in human	23	GO/BP genesets
+TRAMPC1 prostate	Enriched in model	5	GO/BP genesets
+TRAMPC1 prostate	Enriched in human	3	GO/BP genesets
+Autochthonous liver	Enriched in model	37	GO/BP genesets
+Autochthonous liver	Enriched in human	44	GO/BP genesets
+LCMV	Enriched in model	10	GO/BP genesets
+LCMV	Enriched in human	49	GO/BP genesets
