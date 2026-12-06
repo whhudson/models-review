@@ -29,10 +29,6 @@ source("02_analysis.R")
 
 Set the working directory to the repository root before sourcing.
 
-### Reproducibility note
-
-GSEA p-values are estimated by random permutation (`fgsea`) and will vary slightly between runs. NES values and significance calls for strong pathways are stable; marginal p-values may differ. The script sets `set.seed(42)` immediately before all GSEA calls to ensure reproducibility. Note that this seed was chosen for reproducibility purposes — the exact seed used in the original analysis is unknown, so p-values may differ slightly from the published figures, but NES values and pathway directions will match.
-
 ---
 
 ## Datasets (12)
