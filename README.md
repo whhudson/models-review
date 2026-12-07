@@ -29,6 +29,10 @@ source("02_analysis.R")
 
 Set the working directory to the repository root before sourcing.
 
+### Reproducibility note
+
+GSEA p-values are estimated by random permutation (`fgsea`) and will vary slightly between runs. NES values and significance calls for strong pathways are stable; marginal p-values may differ. The script sets `set.seed(42)` immediately before all GSEA calls to ensure reproducibility. Note that this seed was chosen for reproducibility purposes — the exact seed used in the original analysis is unknown, so p-values may differ slightly from the published figures, but NES values and pathway directions will match.
+
 ---
 
 ## Datasets (12)
@@ -81,9 +85,11 @@ data/
 │   └── pseudobulk.txt
 ├── Sudmeier_CRM/
 │   └── pseudobulk_brainmets_full.txt
-└── Jansen_Nature/
-    ├── GSE140430_counts.csv
-    └── GSE140430_bladder_counts.csv
+├── Jansen_Nature/
+│   ├── GSE140430_counts.csv
+│   └── GSE140430_bladder_counts.csv
+└── other_signatures/
+    └── Park_supplement.xlsx                 ← Park et al. supplementary table, sheet UP_TRM_or_TR_TEX_vs_TCIRCM
 ```
 
 ---
@@ -95,6 +101,8 @@ data/
 | File | Figure | Description |
 |---|---|---|
 | `correlation_heatmap.pdf` | Fig 2d | Pairwise Spearman ρ heatmap, all 12 datasets |
+| `fig2e_park_nes.pdf` | Fig 2e | NES of the Park TR-Tex-only and shared signatures in each dataset's expression ranking; the 12 datasets of Fig 2d, in the same row order |
+| `fig2e_park_nes_no_labels.pdf` | Fig 2e | Same, without row labels or legend, for placing beside the Fig 2d heatmap |
 | `correlation_with_human.pdf` | Fig 2c | Each non-human dataset's ρ vs. 4 human datasets |
 | `fig3a_hnscc_vs_brainmets.pdf` | Fig 3a | Rank-rank plot: Human HNSCC vs. brain metastases |
 | `fig3b_b16_vs_hnscc.pdf` | Fig 3b | Rank-rank plot: B16 melanoma vs. HNSCC |
@@ -120,6 +128,7 @@ data/
 | `pathway_counts_grouped.txt` | Significant pathway counts, individual models vs. human |
 | `nes_by_model.txt` | NES values per model for 4 key pathways |
 | `signature_percentile_ranks.txt` | Percentile ranks for curated signature genes |
+| `park_signature_gsea.txt` | Park signature GSEA per dataset: NES, p, padj, set size, leading edge |
 
 ### GSEA results (`export/gsea/`)
 
@@ -155,6 +164,8 @@ All GSEA output files are written to `export/gsea/`. Files follow the naming pat
 
 **Chronic group (transplantable vs. chronic comparison):** LCMV + autochthonous liver only (in vivo chronic models). Yousif is excluded.
 
+**Park signature GSEA (Fig 2e):** Park et al. (Nature Immunology 2025) genes up in small-intestine TR-Tex vs. Arm circulating memory, split into TR-Tex only and shared with TRM (TRM-only genes not used), mapped to human with `babelgene` (`min_support = 3`, `top = TRUE`). Genes are restricted to those measured in all 12 datasets and in the top 10,000 of at least 3 of the 4 human tumors. Each dataset is ranked by expression percentile within those genes (stat = percentile − 50), so positive NES means the signature genes sit toward the top of that dataset's expression ranking. padj is across the 2 signatures within a dataset.
+
 **Exhausted cluster pre-selection:** For Sudmeier (brain metastases) and McCord (HNSCC), the exhausted T cell population was pre-selected from the original paper's clustering rather than re-derived here — metacluster A for Sudmeier, and clusters 13 and 14 for McCord.
 
 ---
@@ -172,7 +183,7 @@ All GSEA output files are written to `export/gsea/`. Files follow the naming pat
 ## R packages required
 
 ```r
-install.packages(c("babelgene", "ggplot2", "ggrepel", "reshape2", "cowplot"))
+install.packages(c("babelgene", "ggplot2", "ggrepel", "reshape2", "cowplot", "readxl", "ggtext", "patchwork"))
 
 # Bioconductor
 if (!requireNamespace("BiocManager")) install.packages("BiocManager")

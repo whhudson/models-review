@@ -34,7 +34,7 @@
 #   Run 01_pseudobulk_pauken.R once to generate data/Pauken_JEM/pseudobulk_mc38.txt
 #
 # R packages required:
-#   babelgene, ggplot2, ggrepel, reshape2, fgsea, msigdbr
+#   babelgene, ggplot2, ggrepel, reshape2, fgsea, msigdbr, cowplot, readxl, ggtext, patchwork
 ################################################################################
 
 library(babelgene)
@@ -44,6 +44,9 @@ library(reshape2)
 library(fgsea)
 library(msigdbr)
 library(cowplot)
+library(readxl)
+library(ggtext)
+library(patchwork)
 
 dir.create("figures",      showWarnings = FALSE)
 dir.create("export",       showWarnings = FALSE)
@@ -165,9 +168,7 @@ write_comparison <- function(df, filename) {
 # set.seed(). NES values and pathway directions are stable across runs; only
 # the p-values are stochastic. The significance calls (padj < 0.05) are
 # generally reproducible for strong pathways but may vary for marginal ones.
-# To reproduce the exact p-values from the published figures, set:
-#   set.seed(42)   # or whichever seed was used in the original analysis
-# before sourcing this script.
+
 
 run_gsea <- function(df, gene_set_list, label = "") {
   stats <- sort(setNames(df$delta, df$gene), decreasing = TRUE)
@@ -1199,7 +1200,182 @@ write.table(supp, "export/supplementary_rank_table.txt",
 cat("Saved export/supplementary_rank_table.txt\n")
 
 ################################################################################
-# SECTION 12: Session info
+# SECTION 12: Park exhaustion signature GSEA — Fig 2e
+################################################################################
+
+#Park et al. small intestine TR-Tex and TRM vs Arm spleen circulating memory (Tmem + Teff); up genes only
+#Status: Shared = up in both TR-Tex and TRM (tissue residency), TR_Tex = up in TR-Tex only (exhaustion beyond residency)
+#TRM-only genes are not used
+#the same 12 datasets as the Fig 2d correlation matrix, in the same row order
+#each dataset is one population, so the ranking is expression level, not a fold change
+#positive NES is signature genes toward the top of that dataset's expression ranking
+#signature genes tend to be well expressed in any CD8 T cell, so NES can be positive everywhere; compare between datasets
+
+#ranks of the 12 datasets from section 11 (rank 1 = highest, NA = not measured)
+park_ranks <- master_ranks[, desired_order]
+
+#genes measured in all 12 and expressed in human Tex
+#expressed = in the top 10,000 of at least 3 of the 4 human tumors; a signature gene human Tex don't express says nothing about the human state
+human_tumors <- c("Human HNSCC", "Human brain metastases", "Human kidney cancer", "Human bladder cancer")
+human_expressed <- rowSums(park_ranks[, human_tumors] <= 10000, na.rm = TRUE)
+table(human_expressed) #
+park_genes <- rownames(park_ranks)[rowSums(!is.na(park_ranks)) == 12 & human_expressed >= 3]
+length(park_genes) # 6680
+
+#re-rank within park_genes so every dataset is ranked over the same genes; percentile, 100 = highest expression
+park_pct <- apply(park_ranks[park_genes, ], 2, rank)
+park_pct <- 100 - 100 * park_pct / length(park_genes)
+
+#Park signatures, mouse to human with the same babelgene settings as build_mouse_to_human_map()
+park_up <- read_excel("data/other_signatures/Park_supplement.xlsx", sheet = "UP_TRM_or_TR_TEX_vs_TCIRCM", skip = 1)
+table(park_up$Status) #559 Shared, 204 TR_Tex, 614 TRM
+park_orthologs <- orthologs(genes = unique(park_up$Gene), species = "mouse", human = FALSE,
+                            min_support = 3, top = TRUE)
+park_orthologs <- park_orthologs[!duplicated(park_orthologs$symbol), ] #a few mouse genes have tied top hits, keep the first
+rownames(park_orthologs) <- park_orthologs$symbol
+park_up$human <- park_orthologs[park_up$Gene, "human_symbol"]
+table(is.na(park_up$human)) #108 not mapped
+
+trtex_only_up <- unique(subset(park_up, Status == "TR_Tex")$human)
+shared_up <- unique(subset(park_up, Status == "Shared")$human)
+park_sets <- list("Park TR-Tex only" = intersect(trtex_only_up, park_genes),
+                  "Park shared" = intersect(shared_up, park_genes))
+length(park_sets[["Park TR-Tex only"]]) # 123
+length(park_sets[["Park shared"]]) # 392
+
+#stat = percentile - 50, so the most highly expressed genes are at the top
+#padj is across the 2 Park signatures within a dataset
+saadey_stats <- sort(park_pct[, "Human in vitro"] - 50, decreasing = TRUE)
+set.seed(42)
+saadey_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = saadey_stats, minSize = 15, maxSize = 500))
+saadey_gsea$dataset <- "Human in vitro"
+saadey_gsea[, c("pathway", "NES", "padj")]
+
+wu_stats <- sort(park_pct[, "Mouse in vitro"] - 50, decreasing = TRUE)
+set.seed(42)
+wu_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = wu_stats, minSize = 15, maxSize = 500))
+wu_gsea$dataset <- "Mouse in vitro"
+wu_gsea[, c("pathway", "NES", "padj")]
+
+yousif_stats <- sort(park_pct[, "Yousif (P14 Dysf D19)"] - 50, decreasing = TRUE)
+set.seed(42)
+yousif_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = yousif_stats, minSize = 15, maxSize = 500))
+yousif_gsea$dataset <- "Yousif (P14 Dysf D19)"
+yousif_gsea[, c("pathway", "NES", "padj")]
+
+hudson_stats <- sort(park_pct[, "LCMV"] - 50, decreasing = TRUE)
+set.seed(42)
+hudson_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = hudson_stats, minSize = 15, maxSize = 500))
+hudson_gsea$dataset <- "LCMV"
+hudson_gsea[, c("pathway", "NES", "padj")]
+
+miller_stats <- sort(park_pct[, "B16 melanoma"] - 50, decreasing = TRUE)
+set.seed(42)
+miller_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = miller_stats, minSize = 15, maxSize = 500))
+miller_gsea$dataset <- "B16 melanoma"
+miller_gsea[, c("pathway", "NES", "padj")]
+
+prok_stats <- sort(park_pct[, "TRAMPC1 prostate"] - 50, decreasing = TRUE)
+set.seed(42)
+prok_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = prok_stats, minSize = 15, maxSize = 500))
+prok_gsea$dataset <- "TRAMPC1 prostate"
+prok_gsea[, c("pathway", "NES", "padj")]
+
+philip_stats <- sort(park_pct[, "Autochthonous liver"] - 50, decreasing = TRUE)
+set.seed(42)
+philip_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = philip_stats, minSize = 15, maxSize = 500))
+philip_gsea$dataset <- "Autochthonous liver"
+philip_gsea[, c("pathway", "NES", "padj")]
+
+pauken_stats <- sort(park_pct[, "MC38 colon"] - 50, decreasing = TRUE)
+set.seed(42)
+pauken_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = pauken_stats, minSize = 15, maxSize = 500))
+pauken_gsea$dataset <- "MC38 colon"
+pauken_gsea[, c("pathway", "NES", "padj")]
+
+mccord_stats <- sort(park_pct[, "Human HNSCC"] - 50, decreasing = TRUE)
+set.seed(42)
+mccord_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = mccord_stats, minSize = 15, maxSize = 500))
+mccord_gsea$dataset <- "Human HNSCC"
+mccord_gsea[, c("pathway", "NES", "padj")]
+
+sudmeier_stats <- sort(park_pct[, "Human brain metastases"] - 50, decreasing = TRUE)
+set.seed(42)
+sudmeier_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = sudmeier_stats, minSize = 15, maxSize = 500))
+sudmeier_gsea$dataset <- "Human brain metastases"
+sudmeier_gsea[, c("pathway", "NES", "padj")]
+
+jansen_kidney_stats <- sort(park_pct[, "Human kidney cancer"] - 50, decreasing = TRUE)
+set.seed(42)
+jansen_kidney_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = jansen_kidney_stats, minSize = 15, maxSize = 500))
+jansen_kidney_gsea$dataset <- "Human kidney cancer"
+jansen_kidney_gsea[, c("pathway", "NES", "padj")]
+
+jansen_bladder_stats <- sort(park_pct[, "Human bladder cancer"] - 50, decreasing = TRUE)
+set.seed(42)
+jansen_bladder_gsea <- as.data.frame(fgsea(pathways = park_sets, stats = jansen_bladder_stats, minSize = 15, maxSize = 500))
+jansen_bladder_gsea$dataset <- "Human bladder cancer"
+jansen_bladder_gsea[, c("pathway", "NES", "padj")]
+
+park_gsea <- rbind(saadey_gsea, wu_gsea, yousif_gsea, hudson_gsea, miller_gsea, prok_gsea, philip_gsea,
+                   pauken_gsea, mccord_gsea, sudmeier_gsea, jansen_kidney_gsea, jansen_bladder_gsea)
+dim(park_gsea)[1] #24, 12 datasets x 2 signatures
+
+#leadingEdge is a list, flatten it for write.table
+for(i in 1:dim(park_gsea)[1]) {
+  park_gsea$leadingEdge[i] <- paste(park_gsea$leadingEdge[[i]], collapse = ", ")
+}
+park_gsea$leadingEdge <- unlist(park_gsea$leadingEdge)
+write.table(park_gsea[, c("dataset", "pathway", "NES", "pval", "padj", "size", "leadingEdge")],
+            file = "export/park_signature_gsea.txt", sep = "\t", quote = FALSE, row.names = FALSE)
+
+#NES heatmap, vertical to sit beside Fig 2d; * padj < 0.05, ** < 0.01, *** < 0.001
+for_park_plot <- park_gsea[, c("dataset", "pathway", "NES", "padj")]
+for_park_plot$stars <- rep("", dim(for_park_plot)[1])
+for_park_plot[for_park_plot$padj < 0.05, "stars"] <- "*"
+for_park_plot[for_park_plot$padj < 0.01, "stars"] <- "**"
+for_park_plot[for_park_plot$padj < 0.001, "stars"] <- "***"
+
+#top to bottom: Fig 2d row order
+for_park_plot$dataset <- factor(for_park_plot$dataset, levels = rev(desired_order))
+for_park_plot$pathway <- factor(for_park_plot$pathway, levels = c("Park TR-Tex only", "Park shared"))
+
+#labels as in Fig 2d
+park_dataset_labels <- c("Human in vitro" = "Human *in vitro*",
+                         "Mouse in vitro" = "Mouse *in vitro*", "Yousif (P14 Dysf D19)" = "Mouse *in vitro* (+TGFβ)",
+                         "LCMV" = "LCMV clone 13", "B16 melanoma" = "B16 melanoma", "TRAMPC1 prostate" = "TRAMPC1 prostate",
+                         "Autochthonous liver" = "Autochthonous liver", "MC38 colon" = "MC38 colon",
+                         "Human HNSCC" = "Human HNSCC", "Human brain metastases" = "Human brain metastases",
+                         "Human kidney cancer" = "Human kidney cancer", "Human bladder cancer" = "Human bladder cancer")
+
+#Fig 2d tiles are 0.25 in (18 pt) on the figure artboard, so the panel is fixed at 2 x 0.25 by 12 x 0.25 in
+#placed at 100% in Illustrator, the rows line up with the heatmap
+#7 pt labels, 6 pt numbers
+park_nes_plot <- ggplot(for_park_plot, aes(x = pathway, y = dataset, fill = NES)) +
+  geom_tile(color = "black") +
+  geom_text(aes(label = paste0(sprintf("%.2f", NES), "\n", stars)), size = 6 / .pt, lineheight = 0.8) +
+  scale_fill_gradient2(low = "steelblue", mid = "white", high = "firebrick3", midpoint = 0) +
+  scale_x_discrete(expand = c(0, 0)) +
+  scale_y_discrete(labels = park_dataset_labels, expand = c(0, 0)) +
+  theme_cowplot() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7),
+        axis.text.y = element_markdown(size = 7),
+        axis.line = element_blank(),
+        legend.title = element_text(size = 7),
+        legend.text = element_text(size = 7)) +
+  labs(x = "", y = "") +
+  plot_layout(widths = unit(0.5, "in"), heights = unit(3, "in"))
+park_nes_plot
+ggsave("figures/fig2e_park_nes.pdf", plot = park_nes_plot, height = 4.5, width = 3.5)
+
+#copy for figure assembly: no row labels and no legend
+park_nes_plot_no_labels <- park_nes_plot & theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(),
+                                                 legend.position = "none")
+park_nes_plot_no_labels
+ggsave("figures/fig2e_park_nes_no_labels.pdf", plot = park_nes_plot_no_labels, height = 4.5, width = 2)
+
+################################################################################
+# SECTION 13: Session info
 ################################################################################
 
 cat("\n=== Session Info ===\n")
